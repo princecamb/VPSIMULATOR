@@ -1,0 +1,61 @@
+/* Page Background */
+.page-background {
+    background-color: #f0f2f5;
+}
+
+/* Content Card */
+.content-card {
+    width: 100%;
+    max-width: 650px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+/* Card Header */
+.card-header {
+    border-bottom: 1px solid #e8e8e8;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+.card-header .sapMTitle {
+    color: #3F5161;
+}
+
+/* Input Group */
+.input-group-margin {
+    margin-bottom: 1rem;
+}
+
+#userIdInput .sapMInputBaseInner {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+}
+
+#fetchButton .sapMBtnInner {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+/* Simple Form Adjustments */
+.sapUiForm .sapMLabel {
+    font-weight: bold;
+    color: #555;
+}
+
+.sapUiForm .sapMText {
+    color: #333;
+    font-size: 1.05rem;
+}
+
+/* Title within the form */
+#infoTitle {
+    color: #007BFF;
+    border-bottom: 2px solid #007BFF;
+    padding-bottom: 5px;
+    margin-top: 1rem;
+}

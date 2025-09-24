@@ -1,0 +1,57 @@
+<mvc:View
+    controllerName="vpsimulator.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core">
+
+    <Page id="detailsPage" showHeader="false" class="page-background">
+        <VBox id="mainContainer" class="sapUiResponsiveMargin" alignItems="Center">
+            <VBox id="contentCard" class="content-card">
+                <!-- Card Header -->
+                <HBox id="headerBox" width="100%" justifyContent="SpaceBetween" alignItems="Center" class="card-header">
+                    <Title id="formTitle" text="Employee Details" level="H2" />
+                    <Image id="logoImage" src="https://www.sap.com/dam/application/shared/logos/sap-logo.png" height="25px" />
+                </HBox>
+
+                <!-- Input Section -->
+                <HBox id="inputHBox" width="100%" justifyContent="Center" class="input-group-margin">
+                    <Input id="userIdInput" width="60%" placeholder="Enter User ID" />
+                    <Button id="fetchButton" text="Fetch Data" press="onFetchUserData" type="Emphasized" />
+                </HBox>
+
+                <!-- Details Form -->
+                <f:SimpleForm
+                    id="userForm"
+                    editable="false"
+                    layout="ResponsiveGridLayout"
+                    labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12"
+                    emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+                    columnsXL="1" columnsL="1" columnsM="1"
+                    singleContainerFullSize="false"
+                    class="sapUiResponsiveMargin--top">
+
+                    <f:content>
+                        <core:Title id="infoTitle" text="Personal Information" />
+
+                        <Label id="nameLabel" text="Name" />
+                        <Text id="nameText" text="{simModel>/firstName}" />
+
+                        <Label id="gradeLabel" text="Grade" />
+                        <Text id="gradeText" text="{simModel>/payGrade}" />
+
+                        <Label id="buLabel" text="Business Unit" />
+                        <Text id="businessUnitText" text="{simModel>/company}" />
+
+                        <Label id="joiningDateLabel" text="Joining Date" />
+                        <Text id="joiningDateText" text="{simModel>/startDate}" />
+
+                        <Label id="bonusLabel" text="Variable Pay / Bonus" />
+                        <Text id="bonusText" text="{simModel>/bonusTarget}" />
+                    </f:content>
+                </f:SimpleForm>
+            </VBox>
+        </VBox>
+    </Page>
+</mvc:View>
