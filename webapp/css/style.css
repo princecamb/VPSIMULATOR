@@ -1,61 +1,258 @@
-/* Page Background */
+/* Page background with a subtle gradient */
 .page-background {
-    background-color: #f0f2f5;
+    background: linear-gradient(to bottom right, #f4f7f9, #e9eff3);
 }
 
-/* Content Card */
-.content-card {
-    width: 100%;
-    max-width: 650px;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+/* Main content wrapper for centering and padding */
+.content-wrapper {
+    max-width: 1200px;
+    margin: auto;
     padding: 2rem;
-    margin-top: 2rem;
 }
 
-/* Card Header */
-.card-header {
-    border-bottom: 1px solid #e8e8e8;
-    padding-bottom: 1rem;
-    margin-bottom: 2rem;
+/* Transparent and modern header */
+.transparent-header {
+    background: transparent;
+    border-bottom: 1px solid rgba(0, 86, 157, 0.1);
+    padding: 0;
 }
 
-.card-header .sapMTitle {
-    color: #3F5161;
-}
-
-/* Input Group */
-.input-group-margin {
-    margin-bottom: 1rem;
-}
-
-#userIdInput .sapMInputBaseInner {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-    border-right: none;
-}
-
-#fetchButton .sapMBtnInner {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-}
-
-/* Simple Form Adjustments */
-.sapUiForm .sapMLabel {
-    font-weight: bold;
-    color: #555;
-}
-
-.sapUiForm .sapMText {
+.header-title {
+    font-size: 1.75rem;
+    font-weight: 300;
     color: #333;
-    font-size: 1.05rem;
 }
 
-/* Title within the form */
-#infoTitle {
-    color: #007BFF;
-    border-bottom: 2px solid #007BFF;
-    padding-bottom: 5px;
-    margin-top: 1rem;
+/* Modern input field styling */
+.custom-input .sapMInputBaseInner {
+    border-radius: 8px;
+    border: 1px solid #dfe3e6;
+    background-color: #ffffff;
 }
+
+/* Main info card styling */
+.info-card {
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.info-card .sapFCardHeader {
+    padding-bottom: 8px;
+}
+
+/* Label and Value styling */
+.info-label {
+    font-size: 0.875rem;
+    color: #555;
+    text-transform: uppercase;
+}
+
+.info-value {
+    font-size: 1 rem;
+    color: #00569d;
+    font-weight: 600;
+    margin-top: 0.25rem;
+}
+/* Styling for the dynamically generated assignment panels */
+.assignment-panel .sapMPanelHdr, .assignment-panel .sapMPanelContent {
+    border-color: #d1e0ee;
+}
+
+.assignment-panel .sapMPanelHdr {
+    background-color: #f7f9fb;
+    font-weight: bold;
+}
+
+
+/* Page background with a subtle gradient */
+.page-background {
+    background: linear-gradient(to bottom right, #f4f7f9, #e9eff3);
+}
+
+/* Main content wrapper for centering and padding */
+.content-wrapper {
+    max-width: 1200px;
+    margin: auto;
+    padding: 2rem;
+}
+
+/* Transparent and modern header */
+.transparent-header {
+    background: transparent;
+    border-bottom: 1px solid rgba(0, 86, 157, 0.1);
+    padding: 0;
+}
+
+.header-title {
+    font-size: 1.75rem;
+    font-weight: 300;
+    color: #333;
+}
+
+/* Modern input field styling */
+.custom-input .sapMInputBaseInner {
+    border-radius: 8px;
+    border: 1px solid #dfe3e6;
+    background-color: #ffffff;
+}
+
+/* Main info card styling */
+.info-card {
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.info-card .sapFCardHeader {
+    padding-bottom: 8px;
+}
+
+/* Label and Value styling */
+.info-label {
+    font-size: 0.875rem;
+    color: #555;
+    text-transform: uppercase;
+}
+
+.info-value {
+    font-size: 1rem;
+    color: #00569d;
+    font-weight: 600;
+    margin-top: 0.25rem;
+}
+
+/* Styling for the assignment panels */
+.assignment-panel .sapMPanelHdr, .assignment-panel .sapMPanelContent {
+    border-color: #d1e0ee;
+}
+
+.assignment-panel .sapMPanelHdr {
+    background-color: #f7f9fb;
+    font-weight: bold;
+}
+
+/* Remove extra padding from tab content for a cleaner look */
+.assignment-panel .sapUiIconTabBarContent {
+    padding: 1rem 0 0 0;
+}
+
+/* Style for the payout table to blend in */
+.payout-table {
+    background: transparent;
+}
+
+.payout-table .sapMListHdr {
+    background: rgba(205, 211, 216, 0.029);
+}
+
+
+/* Payout Table Enhancements */
+.payout-table-enhanced {
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    overflow: hidden; /* Ensures the border-radius is applied to the table */
+}
+
+/* Style the table header */
+.payout-table-enhanced .sapMListTblSubHdr {
+    background-color: #f7f9fb;
+    border-bottom: 1px solid #d9d9d9;
+}
+
+.payout-table-enhanced .sapMListTblSubHdr .sapMTitle {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Style the column headers */
+.payout-table-enhanced .sapMListTbl th {
+    background-color: #fafafa;
+    padding: 0.75rem 1rem !important;
+    border-bottom: 1px solid #d9d9d9;
+    text-align: left;
+}
+
+/* Style for all table cells */
+.payout-table-enhanced .sapMListTblCell {
+    padding: 0.5rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Center align the content of the Payout % column cell */
+.payout-table-enhanced .sapMListTblCell:nth-child(2) {
+    text-align: center;
+}
+
+/* Right align the content of the Total Payout column cell */
+.payout-table-enhanced .sapMListTblCell:nth-child(3) {
+    text-align: right;
+    font-weight: bold;
+    color: #00569d;
+}
+
+/* Style for the input fields within the table */
+.payout-table-enhanced .sapMInput {
+    width: 90%;
+}
+
+/*
+  More specific CSS to style the Bonus Plan Data section
+  without changing the XML. It targets the VBox within the
+  second IconTabFilter.
+*/
+
+/* Container for the Bonus Plan Data */
+#bonusTab-content .sapMVBox {
+    padding: 1.25rem;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    margin: 0.5rem;
+}
+
+/* "Bonus Plan Data" Title */
+#bonusTab-content .sapMVBox .sapMTitle {
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: #343a40;
+    margin-bottom: 1.25rem !important;
+}
+
+/* Grid layout for labels and values */
+#bonusTab-content .sapUiLayoutCSSGrid {
+    grid-template-columns: auto auto;
+    grid-column-gap: 2.5rem; /* Wider gap between columns */
+    grid-row-gap: 0.8rem;
+    align-items: center;
+}
+
+/* Labels (e.g., "Company Ebit") */
+#bonusTab-content .sapMLabel {
+    font-size: 0.9rem;
+    color: #495057;
+    text-align: left;
+}
+
+/* Values */
+#bonusTab-content .sapMText {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #00569d; /* SAP Blue */
+    text-align: right;
+    justify-self: end;
+}
+
+
