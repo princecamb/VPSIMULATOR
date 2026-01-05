@@ -255,4 +255,31 @@
     justify-self: end;
 }
 
+/* Overall container */
+.bonusContainer {
+    padding: 0.5rem;
+}
 
+/* Header row */
+.bonusHeader {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #d9d9d9;
+    margin-bottom: 0.5rem;
+}
+
+/* List spacing */
+.bonusList .sapMLIB {
+    margin-bottom: 0.5rem;   /* space between list items */
+}
+
+/* Each list row */
+.bonusListItem {
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    background-color: #fafafa;
+}
+
+/* Individual bonus row */
+.bonusRow {
+    padding: 0.5rem 0;
+}

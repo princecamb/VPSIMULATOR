@@ -1,414 +1,374 @@
 <mvc:View
     controllerName="vpsimulator.controller.View1"
-    xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m"
-    xmlns:f="sap.f"
-    xmlns:card="sap.f.cards"
-    xmlns:l="sap.ui.layout"
-    xmlns:form="sap.ui.layout.form"
-    xmlns:grid="sap.ui.layout.cssgrid"
-    xmlns:core="sap.ui.core"
->
-    <Page id="detailsPage" showHeader="false" class="page-background">
-        <VBox id="_IDGenVBox" class="content-wrapper">
-            <!-- Header Section -->
-            <Bar id="_IDGenBar" class="transparent-header">
-                <contentLeft>
-                    <Title id="_IDGenTitle" text="Employee VP Simulator" class="header-title"/>
-                </contentLeft>
-                <contentRight>
-                    <Image id="_IDGenImage" src="https://www.sap.com/dam/application/shared/logos/sap-logo-svg.svg" height="30px" />
-                </contentRight>
-            </Bar>
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:f="sap.f"
+	xmlns:card="sap.f.cards"
+	xmlns:l="sap.ui.layout"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:grid="sap.ui.layout.cssgrid"
+	xmlns:core="sap.ui.core">
+	<Page id="detailsPage" showHeader="false" class="page-background">
+		<VBox id="_IDGenVBox" class="content-wrapper">
+			<!-- Header Section -->
+			<Bar id="_IDGenBar" class="transparent-header">
+				<contentLeft>
+					<Title id="_IDGenTitle" text="Employee VP Simulator" class="header-title"/>
+				</contentLeft>
+				<contentRight>
+					<Image id="_IDGenImage"
+                           src="https://www.sap.com/dam/application/shared/logos/sap-logo-svg.svg"
+                           height="30px" />
+				</contentRight>
+			</Bar>
+			<!-- Input and Fetch Section -->
+			<HBox id="_IDGenHBox" alignItems="Center" justifyContent="Center" class="sapUiMediumMarginTopBottom input-section">
+				<Input id="userIdInput" placeholder="Enter Employee ID" width="250px" class="sapUiTinyMarginEnd custom-input" />
+				<Button id="_IDGenButton" text="Fetch Data" press=".onFetchUserData" type="Emphasized" icon="sap-icon://search" />
+			</HBox>
+			<!-- Employee Details Card -->
+			<f:Card id="employeeInfoCard"
+                    class="info-card"
+                    visible="{= !!${simModel>/employeeInfo/firstName}}">
+				<f:header>
+					<card:Header id="_IDGenHeader"
+                                 title="Employee Information"
+                                 iconSrc="sap-icon://employee-lookup" />
+				</f:header>
+				<f:content>
+					<grid:CSSGrid id="_IDGenCSSGrid"
+                                  gridTemplateColumns="1fr 1fr 1fr"
+                                  gridGap="1.5rem"
+                                  class="sapUiSmallMargin">
+						<VBox id="_IDGenVBox1">
+							<Label id="_IDGenLabel" text="Name" class="info-label"/>
+							<Text id="_IDGenText1" text="{simModel>/employeeInfo/firstName}" class="info-value"/>
+						</VBox>
+						<VBox id="_IDGenVBox2">
+							<Label id="_IDGenLabel1" text="Grade" class="info-label"/>
+							<Text id="_IDGenText2" text="{simModel>/employeeInfo/payGrade}" class="info-value"/>
+						</VBox>
+						<VBox id="_IDGenVBox3">
+							<Label id="_IDGenLabel2" text="Business Unit" class="info-label"/>
+							<Text id="_IDGenText3" text="{simModel>/employeeInfo/company}" class="info-value"/>
+						</VBox>
+						<VBox id="_IDGenVBox4">
+							<Label id="_IDGenLabel3" text="Joining Date" class="info-label"/>
+							<Text id="_IDGenText4" text="{simModel>/employeeInfo/startDate}" class="info-value"/>
+						</VBox>
+                        <VBox id="_IDGenVBox411">
+							<Label id="_IDGenLabel113" text="Variable Pay / Bonus" class="info-label"/>
+							<Text id="_IDGenText141" text="{simModel>/employeeInfo/Bonus}" class="info-value"/>
+						</VBox>
+                
+					</grid:CSSGrid>
+				</f:content>
+			</f:Card>
+			<!-- ASSIGNMENTS: one panel per assignment -->
+			<VBox id="assignmentsVBox" class="sapUiMediumMarginTop">
+				<List id="assignmentsList"
+				      showNoData="false"
+                      items="{
+                          path: 'simModel>/assignments'
+                      }">
+					<items>
+						<CustomListItem id="_IDGenCustomListItem">
+							<Panel id="_IDGenPanel" expandable="true"
+                                   expanded="true"
+                                   class="sapUiMediumMarginBottom assignment-panel">
+								<headerToolbar>
+									<Toolbar id="_IDGenToolbar">
+										<Title id="_IDGenTitle1" text="ASSIGNMENT - {simModel>bonusPlanName}" />
+									</Toolbar>
+								</headerToolbar>
+								<content>
+									<IconTabBar id="iconTabBar"
+                                         selectedKey="assignment"
+                                                expandable="false"
+                                                class="sapUiResponsiveContentPadding">
+										<items>
+											<!-- TAB 1: ASSIGNMENT DATA -->
+											<IconTabFilter id="assignmentTab"
+                                                           key="assignment"
+                                                           text="Assignment"
+                                                           icon="sap-icon://customer">
+												<VBox id="_IDGenVBox6" class="sapUiSmallMargin">
+													<Title id="_IDGenTitle2" text="Assignment Data"
+                                                           class="sapUiSmallMarginBottom" />
+													<HBox id="_IDGenHBox1">
+														<!-- LEFT COLUMN -->
+														<VBox id="_IDGenVBox7" class="sapUiTinyMarginEnd" width="50%">
+															<HBox id="_IDGenHBox2" alignItems="Center" class="sapUiTinyMarginBottom">
+																<Label id="_IDGenLabel5" text="UserID" width="150px" design="Bold" />
+																<Text id="_IDGenText6" text="{simModel>userId}" />
+															</HBox>
+															<HBox id="_IDGenHBox3" alignItems="Center" class="sapUiTinyMarginBottom">
+																<Label id="_IDGenLabel6" text="CurrencyCode" width="150px" design="Bold" />
+																<Text id="_IDGenText7" text="{simModel>currencyCode}" />
+															</HBox>
+															<HBox id="_IDGenHBox4" alignItems="Center" class="sapUiTinyMarginBottom">
+																<Label id="_IDGenLabel7" text="First Name" width="150px" design="Bold" />
+																<Text id="_IDGenText8" text="{simModel>firstName}" />
+															</HBox>
+															<HBox id="_IDGenHBox5" alignItems="Center" class="sapUiTinyMarginBottom">
+																<Label id="_IDGenLabel8" text="Last Name" width="150px" design="Bold" />
+																<Text id="_IDGenText9" text="{simModel>lastName}" />
+															</HBox>
+															<HBox id="_IDGenHBox6" alignItems="Center" class="sapUiTinyMarginBottom">
+																<Label id="_IDGenLabel9" text="Basis" width="150px" design="Bold" />
+																<Text id="_IDGenText10" text="{simModel>basis}" />
+															</HBox>
+															<HBox id="_IDGenHBox7" alignItems="Center" class="sapUiTinyMarginBottom">
+																<Label id="_IDGenLabel10" text="Business Unit Name" width="150px" design="Bold" />
+																<Text id="_IDGenText11" text="{simModel>businessUnitName}" />
+															</HBox>
+															<HBox id="_IDGenHBox8" alignItems="Center" class="sapUiTinyMarginBottom">
+																<Label id="_IDGenLabel11" text="BonusPlan Name" width="150px" design="Bold" />
+																<Text id="_IDGenText12" text="{simModel>bonusPlanName}" />
+															</HBox>
+															  <HBox id="_IDGenHBox16Individual" alignItems="Center" class="sapUiTinyMarginBottom">
+                                                            <Label id="_IDGenLabel33" text="Prorated Amount (I)" width="150px" design="Bold" />
+                                                             <Text id="_IDGenText20" text="{simModel>proratedIndividualAmt}" />
+                                                             </HBox>
+														</VBox>
+														<!-- RIGHT COLUMN -->
+														<VBox id="_IDGenVBox8" width="50%">
+															<HBox id="_IDGenHBox9" alignItems="Center" class="sapUiTinyMarginBottom">
+																<Label id="_IDGenLabel12" text="Delivery UnitName" width="150px" design="Bold" />
+																<Text id="_IDGenText13" text="{simModel>deliveryUnitName}" />
+															</HBox>
+															<HBox id="_IDGenHBox10" alignItems="Center" class="sapUiTinyMarginBottom">
+																<Label id="_IDGenLabel13" text="Proration" width="150px" design="Bold" />
+																<Text id="_IDGenText14" text="{simModel>proration}" />
+															</HBox>
+															<HBox id="_IDGenHBox11" alignItems="Center" class="sapUiTinyMarginBottom">
+																<Label id="_IDGenLabel14" text="Title" width="150px" design="Bold" />
+																<Text id="_IDGenText15" text="{simModel>title}" />
+															</HBox>
+															<HBox id="_IDGenHBox12" alignItems="Center" class="sapUiTinyMarginBottom">
+																<Label id="_IDGenLabel15" text="StartDate" width="150px" design="Bold" />
+																<Text id="_IDGenText16" text="{simModel>startDate}" />
+															</HBox>
+															<HBox id="_IDGenHBox13" alignItems="Center" class="sapUiTinyMarginBottom">
+																<Label id="_IDGenLabel16" text="EndDate" width="150px" design="Bold" />
+																<Text id="_IDGenText17" text="{simModel>endDate}" />
+															</HBox>
+															<HBox id="_IDGenHBox14" alignItems="Center" class="sapUiTinyMarginBottom">
+																<Label id="_IDGenLabel17" text="Country" width="150px" design="Bold" />
+																<Text id="_IDGenText18" text="{simModel>country}" />
+															</HBox>
+															<HBox id="_IDGenHBox15" alignItems="Center" class="sapUiTinyMarginBottom">
+																<Label id="_IDGenLabel18" text="JobGrade" width="150px" design="Bold" />
+																<Text id="_IDGenText19" text="{simModel>jobGrade}" />
+															</HBox>
+															<HBox id="_IDGenHBox16Company" alignItems="Center" class="sapUiTinyMarginBottom">
+                                                             <Label id="_IDGenLabel32" text="Prorated Amount (C)" width="150px" design="Bold" />
+                                                              <Text id="_IDGenText" text="{simModel>proratedCompanyAmt}" />
+                                                               </HBox>
 
+        
+														</VBox>
+													</HBox>
+												</VBox>
+											</IconTabFilter>
+											<!-- TAB 2: BONUS CALCULATION -->
+										  <IconTabFilter
+    id="bonusTab"
+    key="bonus"
+    text="Bonus Calculation"
+    icon="sap-icon://business-objects-experience">
 
-            <!-- Input and Fetch Section -->
-            <HBox id="_IDGenHBox" alignItems="Center" justifyContent="Center" class="sapUiMediumMarginTopBottom input-section">
-                <Input id="userIdInput" placeholder="Enter Employee ID" width="250px" class="sapUiTinyMarginEnd custom-input" />
-                <Button id="_IDGenButton" text="Fetch Data" press=".onFetchUserData" type="Emphasized" icon="sap-icon://search" />
-            </HBox>
+    <VBox id="_IDGenVBox9" class="bonusContainer">
 
+        <!-- Title -->
+        <Title
+            id="_IDGenTitle3"
+            text="Company Bonus"
+            class="sapUiSmallMarginBottom" />
 
-            <!-- Unified Employee Details Card -->
-            <f:Card id="employeeInfoCard" class="info-card" visible="{= !!${simModel>/employeeInfo/firstName}}">
-                <f:header>
-                    <card:Header id="_IDGenHeader"
-                        title="Employee Information"
-                        iconSrc="sap-icon://employee-lookup"
-                    />
-                </f:header>
-                <f:content>
-                    <grid:CSSGrid id="_IDGenCSSGrid"
-                        gridTemplateColumns="1fr 1fr 1fr"
-                        gridGap="1.5rem"
-                        class="sapUiSmallMargin"
-                    >
-                        <VBox id="_IDGenVBox1">
-                            <Label id="_IDGenLabel" text="Name" class="info-label"/>
-                            <Text id="_IDGenText" text="{simModel>/employeeInfo/firstName}" class="info-value"/>
-                        </VBox>
-                        <VBox id="_IDGenVBox2">
-                            <Label id="_IDGenLabel1" text="Grade" class="info-label"/>
-                            <Text id="_IDGenText1" text="{simModel>/employeeInfo/payGrade}" class="info-value"/>
-                        </VBox>
-                        <VBox id="_IDGenVBox3">
-                            <Label id="_IDGenLabel2" text="Business Unit" class="info-label"/>
-                            <Text id="_IDGenText2" text="{simModel>/employeeInfo/company}" class="info-value"/>
-                        </VBox>
-                        <VBox id="_IDGenVBox4">
-                            <Label id="_IDGenLabel3" text="Joining Date" class="info-label"/>
-                            <Text id="_IDGenText3" text="{simModel>/employeeInfo/startDate}" class="info-value"/>
-                        </VBox>
-                        <VBox id="_IDGenVBox5">
-                            <Label id="_IDGenLabel4" text="Variable Pay / Bonus" class="info-label"/>
-                            <Text id="_IDGenText4" text="{simModel>/employeeInfo/bonusTarget}" class="info-value"/>
-                        </VBox>
-                    </grid:CSSGrid>
-                </f:content>
-            </f:Card>
+        <!-- Column Headers -->
+        <grid:CSSGrid id="_IDGenCSSGrid2"
+            gridTemplateColumns="2fr 1fr 1fr"
+            gridGap="0.5rem 1rem"
+            class="bonusHeader">
 
-
-            <!-- DYNAMIC ASSIGNMENT SECTION -->
-            <VBox id="assignmentsVBox" items="{simModel>/assignments}" class="sapUiMediumMarginTop">
-                <Panel id="_IDGenPanel" expandable="true" expanded="true" class="sapUiMediumMarginBottom assignment-panel">
-                    <headerToolbar>
-                        <Toolbar id="_IDGenToolbar1">
-                            <Title id="_IDGenTitle1" text="ASSIGNMENT - {simModel>bonusPlanName}" />
-                        </Toolbar>
-                    </headerToolbar>
-                    <content>
-                        <IconTabBar
-                            id="iconTabBar"
-                            selectedKey="assignment"
-                            expandable="false"
-                            class="sapUiResponsiveContentPadding"
-                        >
-                            <items>
-                                <!-- TAB 1: ASSIGNMENT DATA -->
-                              <!-- Replace the content of the "Assignment" IconTabFilter with this -->
-<IconTabFilter id="assignmentTab" key="assignment" text="Assignment" icon="sap-icon://customer">
-    <VBox id="_IDGenVBox6" class="sapUiSmallMargin">
-        <Title id="_IDGenTitle2" text="Assignment Data" class="sapUiSmallMarginBottom" />
-        <HBox id="_IDGenHBox1">
-            <!-- LEFT COLUMN -->
-            <VBox id="_IDGenVBox8" class="sapUiTinyMarginEnd" width="50%">
-                <HBox id="_IDGenHBox2" alignItems="Center" class="sapUiTinyMarginBottom">
-                    <Label id="_IDGenLabel6" text="UserID" width="150px" design="Bold" />
-                    <Text id="_IDGenText5" text="{simModel>userId}" />
-                </HBox>
-                <HBox id="_IDGenHBox3" alignItems="Center" class="sapUiTinyMarginBottom">
-                    <Label id="_IDGenLabel7" text="CurrencyCode" width="150px" design="Bold" />
-                    <Text id="_IDGenText6" text="{simModel>currencyCode}" />
-                </HBox>
-                <HBox id="_IDGenHBox4" alignItems="Center" class="sapUiTinyMarginBottom">
-                    <Label id="_IDGenLabel8" text="First Name" width="150px" design="Bold" />
-                    <Text id="_IDGenText7" text="{simModel>firstName}" />
-                </HBox>
-                <HBox id="_IDGenHBox5" alignItems="Center" class="sapUiTinyMarginBottom">
-                    <Label id="_IDGenLabel9" text="Last Name" width="150px" design="Bold" />
-                    <Text id="_IDGenText8" text="{simModel>lastName}" />
-                </HBox>
-                <HBox id="_IDGenHBox6" alignItems="Center" class="sapUiTinyMarginBottom">
-                    <Label id="_IDGenLabel10" text="Basis" width="150px" design="Bold" />
-                    <Text id="_IDGenText9" text="{simModel>basis}" />
-                </HBox>
-                <HBox id="_IDGenHBox7" alignItems="Center" class="sapUiTinyMarginBottom">
-                    <Label id="_IDGenLabel11" text="Business Unit Name" width="150px" design="Bold" />
-                    <Text id="_IDGenText10" text="{simModel>businessUnitName}" />
-                </HBox>
-                <HBox id="_IDGenHBox8" alignItems="Center" class="sapUiTinyMarginBottom">
-                    <Label id="_IDGenLabel12" text="BonusPlan Name" width="150px" design="Bold" />
-                    <Text id="_IDGenText11" text="{simModel>bonusPlanName}" />
-                </HBox>
-            </VBox>
-
-
-            <!-- RIGHT COLUMN -->
-            <VBox id="_IDGenVBox9" width="50%">
-                <HBox id="_IDGenHBox9" alignItems="Center" class="sapUiTinyMarginBottom">
-                    <Label id="_IDGenLabel13" text="Delivery UnitName" width="150px" design="Bold" />
-                    <Text id="_IDGenText12" text="{simModel>deliveryUnitName}" />
-                </HBox>
-                <HBox id="_IDGenHBox10" alignItems="Center" class="sapUiTinyMarginBottom">
-                    <Label id="_IDGenLabel14" text="Proration" width="150px" design="Bold" />
-                    <Text id="_IDGenText13" text="{simModel>proration}" />
-                </HBox>
-                <HBox id="_IDGenHBox11" alignItems="Center" class="sapUiTinyMarginBottom">
-                    <Label id="_IDGenLabel15" text="Title" width="150px" design="Bold" />
-                    <Text id="_IDGenText14" text="{simModel>title}" />
-                </HBox>
-                <HBox id="_IDGenHBox12" alignItems="Center" class="sapUiTinyMarginBottom">
-                    <Label id="_IDGenLabel16" text="StartDate" width="150px" design="Bold" />
-                    <Text id="_IDGenText15" text="{simModel>startDate}" />
-                </HBox>
-                <HBox id="_IDGenHBox13" alignItems="Center" class="sapUiTinyMarginBottom">
-                    <Label id="_IDGenLabel17" text="EndDate" width="150px" design="Bold" />
-                    <Text id="_IDGenText16" text="{simModel>endDate}" />
-                </HBox>
-                <HBox id="_IDGenHBox14" alignItems="Center" class="sapUiTinyMarginBottom">
-                    <Label id="_IDGenLabel18" text="Country" width="150px" design="Bold" />
-                    <Text id="_IDGenText17" text="{simModel>country}" />
-                </HBox>
-                <HBox id="_IDGenHBox15" alignItems="Center" class="sapUiTinyMarginBottom">
-                    <Label id="_IDGenLabel30" text="JobGrade" width="150px" design="Bold" />
-                    <Text id="_IDGenText18" text="{simModel>jobGrade}" />
-                </HBox>
-            </VBox>
-        </HBox>
-    </VBox>
-</IconTabFilter>
-
-
-                                <!-- TAB 2: BONUS CALCULATION -->
-        <IconTabFilter id="bonusTab" key="bonus" text="Bonus Calculation" icon="sap-icon://business-objects-experience">
-    <VBox id="_IDGenVBox7">
-        <Title id="_IDGenTitle3" text="Assignment Data" class="sapUiSmallMarginBottom" />
-        <grid:CSSGrid id="_IDGenCSSGrid3" gridTemplateColumns="2fr 1fr 1fr" gridGap="0.5rem 1rem">
-            <!-- HEADER ROW -->
-            <Label id="_IDGenLabel5" text="Parameter" design="Bold" />
+            <Label id="_IDGenLabel4" text="Parameter" design="Bold" />
             <Label id="_IDGenLabel19" text="Weightage" design="Bold" />
             <Label id="_IDGenLabel20" text="Amount" design="Bold" />
-
-
-            <!-- DATA ROWS -->
-            <Label id="_IDGenLabel21" text="Company Ebit" />
-            <Text id="_IDGenText20" text="{simModel>bonusPlanData/companyEbit}" />
-            <Text id="_IDGenText21" text="{simModel>bonusPlanData/companyEbitAmount}" />
-
-
-            <Label id="_IDGenLabel22" text="NPS" />
-            <Text id="_IDGenText22" text="{simModel>bonusPlanData/nps}" />
-            <Text id="_IDGenText23" text="{simModel>bonusPlanData/npsAmount}" />
-
-
-            <Label id="_IDGenLabel23" text="Invoiced Revenue (H Only)" />
-            <Text id="_IDGenText24" text="{simModel>bonusPlanData/invoicedRevenue}" />
-            <Text id="_IDGenText25" text="{simModel>bonusPlanData/invoicedRevenueAmount}" />
-
-
-            <Label id="_IDGenLabel24" text="Coverage" />
-            <Text id="_IDGenText26" text="{simModel>bonusPlanData/coverage}" />
-            <Text id="_IDGenText27" text="{simModel>bonusPlanData/coverageAmount}" />
-
-
-            <Label id="_IDGenLabel25" text="Contribution Margin - H only" />
-            <Text id="_IDGenText28" text="{simModel>bonusPlanData/contributionMargin}" />
-            <Text id="_IDGenText29" text="{simModel>bonusPlanData/contributionMarginAmount}" />
-
-
-            <Label id="_IDGenLabel26" text="Build Technology Quotient" />
-            <Text id="_IDGenText35" text="{simModel>bonusPlanData/buildTechQuotient}" />
-            <Text id="_IDGenText36" text="{simModel>bonusPlanData/buildTechQuotientAmount}" />
-
-
-            <Label id="_IDGenLabel27" text="Employee Engagement Index" />
-            <Text id="_IDGenText37" text="{simModel>bonusPlanData/employeeEngagement}" />
-            <Text id="_IDGenText38" text="{simModel>bonusPlanData/employeeEngagementAmount}" />
-
-
-            <Label id="_IDGenLabel28" text="WIP" />
-            <Text id="_IDGenText39" text="{simModel>bonusPlanData/wip}" />
-            <Text id="_IDGenText40" text="{simModel>bonusPlanData/wipAmount}" />
-
-
-            <Label id="_IDGenLabel29" text="Voluntary Attrition" />
-            <Text id="_IDGenText41" text="{simModel>bonusPlanData/voluntaryAttrition}" />
-            <Text id="_IDGenText42" text="{simModel>bonusPlanData/voluntaryAttritionAmount}" />
-
-
-            <Label id="_IDGenLabel31" text="Offshore Invoiced Revenue" />
-            <Text id="_IDGenText43" text="{simModel>bonusPlanData/offshoreInvoicedRevenue}" />
-            <Text id="_IDGenText44" text="{simModel>bonusPlanData/offshoreInvoicedRevenueAmount}" />
-
-
-            <Label id="_IDGenLabel32" text="C-SAT" />
-            <Text id="_IDGenText45" text="{simModel>bonusPlanData/cSat}" />
-            <Text id="_IDGenText46" text="{simModel>bonusPlanData/cSatAmount}" />
         </grid:CSSGrid>
+
+        <!-- Bonus List -->
+        <List
+            id="_IDGenList"
+            items="{simModel>bonusPlanData}"
+            class="bonusList">
+
+            <CustomListItem id="_IDGenCustomListItem1" class="bonusListItem">
+                <grid:CSSGrid id="_IDGenCSSGrid3"
+                    gridTemplateColumns="2fr 1fr 1fr"
+                    gridGap="0.5rem 1rem">
+
+                    <Text id="_IDGenText5" text="{simModel>parameter}" />
+                    <Text id="_IDGenText21" text="{simModel>weightage}" />
+                    <Text id="_IDGenText22" text="{simModel>amount}" />
+
+                </grid:CSSGrid>
+            </CustomListItem>
+
+        </List>
+
+        <!-- Individual Bonus -->
+        <Title
+            id="_IDGenTitle5"
+            text="Individual Bonus"
+            visible="{simModel>individualVisible}"
+            class="sapUiMediumMarginTop sapUiSmallMarginBottom" />
+
+        <grid:CSSGrid id="_IDGenCSSGrid4"
+            gridTemplateColumns="2fr 1fr 1fr"
+            visible="{simModel>individualVisible}"
+            gridGap="0.5rem 1rem"
+            class="bonusRow"
+          >
+
+            <Label id="_IDGenLabel21" text="Individual" />
+            <Text id="_IDGenText23" text="{simModel>individualBonus/weightage}" />
+            <Text id="_IDGenText24" text="{simModel>individualBonus/amount}" />
+
+        </grid:CSSGrid>
+
+    </VBox>
+</IconTabFilter>
+<!-- TAB 3: PAYOUT CALCULATION -->
+<IconTabFilter id="payoutTab"
+               key="payout"
+               text="Payout Calculation"
+               icon="sap-icon://money-bills">
+
+    <VBox id="_IDGenVBox10" class="sapUiSmallMargin">
+
+     <!-- 1) Company Payouts Table -->
+<Table id="payoutsTable"
+       items="{simModel>bonusPlanData}"
+       class="sapUiTinyMarginTop payout-table-enhanced">
+    <columns>
+        <Column id="_IDGenColumn" width="25%"><Text id="_IDGenText25" text="Parameter" /></Column>
+        <Column id="_IDGenColumn1" width="25%"><Text id="_IDGenText26" text="Target" /></Column>
+        <Column id="_IDGenColumn2" width="25%"><Text id="_IDGenText27" text="Achievement %" /></Column>
+        <Column id="_IDGenColumn3" width="25%"><Text id="_IDGenText28" text="Payout %" /></Column>
+        <Column id="_IDGenColumn4" width="25%"><Text id="_IDGenText29" text="Total Payout" /></Column>
+    </columns>
+
+    <items>
+        <ColumnListItem id="_IDGenColumnListItem">
+            <cells>
+                <Text id="_IDGenText30" text="{simModel>parameter}" />
+                <Text id="_IDGenText31" text="{simModel>target}" />
+                
+                <!-- ✅ CORRECT customData syntax -->
+                <Input id="_IDGenInput1" value="{simModel>achievement}"
+                       liveChange=".onAchievementChange">
+                    <customData>
+                        <core:CustomData key="amountField" value="{simModel>key}" />
+                    </customData>
+                </Input>
+                
+                <Text id="_IDGenText32" text="{simModel>payoutPercent}" />
+                <Text id="_IDGenText33" text="{simModel>payoutAmount}" />
+            </cells>
+        </ColumnListItem>
+    </items>
+</Table>
+
+
+
+        <!-- 2) Individual Payout subsection -->
+        <Panel id="_IDGenPanel1" headerText=" Individual Payout"
+               class="sapUiTinyMarginTop payout-table-enhanced"
+                 visible="{simModel>individualVisible}"
+               expandable="false">
+			    <headerToolbar>
+        <Toolbar id="_IDGenToolbar2">
+            <!-- yahan spacer se thoda right shift; width adjust kar sakta hai -->
+            <ToolbarSpacer id="_IDGenToolbarSpacer1" width="1rem" />
+            <Title id="_IDGenTitle6" text="Individual Payout" level="H3" />
+        </Toolbar>
+    </headerToolbar>
+            <content>
+                <Table id="individualPayoutTable"
+                       class="sapUiTinyMarginTop payout-table-enhanced"
+                       inset="false" >
+                    <columns>
+                        <Column id="_IDGenColumn5"><Text id="_IDGenText83" text="Rating" /></Column>
+                        <Column id="_IDGenColumn6" hAlign="End"><Text id="_IDGenText84" text="Payout %" /></Column>
+                        <Column id="_IDGenColumn7" hAlign="End"><Text id="_IDGenText85" text="Total Payout" /></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="_IDGenColumnListItem9"  >
+                            <cells>
+                               <Select id="_IDGenSelectRating" selectedKey="{simModel>individual/rating}" enabled="{= !${simModel>individual/ratingLocked} }" change=".onIndividualRatingChange" width="8rem">
+    <items>
+    <core:Item id="_IDGenItem" key="" text="Select Rating"/>
+        <core:Item id="_IDGenItem1" key="1" text="1"/>
+        <core:Item id="_IDGenItem2" key="2" text="2"/>
+        <core:Item id="_IDGenItem3" key="3" text="3"/>
+        <core:Item id="_IDGenItem4" key="4" text="4"/>
+        <core:Item id="_IDGenItem5" key="5" text="5"/>
+    </items>
+</Select>
+
+                                <Text id="_IDGenText86" text="{simModel>individual/payoutPercent}" />
+                                <Text id="_IDGenText87" text="{simModel>individual/totalPayout}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </content>
+        </Panel>
+
+        <!-- 3) Overall Total sum Payout (last line) -->
+        <HBox id="_IDGenHBox16" justifyContent="End"
+              class="sapUiMediumMarginTop sapUiSmallMarginEnd">
+            <Text id="_IDGenText88" text="Total sum Payout"
+                  class="sapMTextBold sapUiTinyMarginEnd" />
+            <ObjectNumber id="grandTotalText"
+                          number="{simModel>grandTotalAll}"
+                          emphasized="false"
+                          state="Success" />
+        </HBox>
+
     </VBox>
 </IconTabFilter>
 
+										</items>
+									</IconTabBar>
+								</content>
+							</Panel>
+						</CustomListItem>
+					</items>
+				</List>
+			</VBox>
+            
+            <Panel id="_IDGenPanel3"
+       headerText="Overall Payout Summary"
+       class="sapUiMediumMarginTop sapUiMediumMarginBottom"
+       expandable="false"
+       visible="{simModel>/showOverallSummary}">
 
-<!-- TAB 3: PAYOUT CALCULATION -->
-<IconTabFilter id="payoutTab" key="payout" text="Payout Calculation" icon="sap-icon://money-bills">
-    <Table id="payoutsTable" class="sapUiTinyMarginTop payout-table-enhanced">
-        <headerToolbar>
-            <Toolbar id="_IDGenToolbar">
-                <Title id="_IDGenTitle4" text="Payouts" level="H2"/>
-            </Toolbar>
-        </headerToolbar>
-        <columns>
-            <Column id="_IDGenColumn" width="25%">
-                <Text id="_IDGenText19" text="Achievement %" />
-            </Column>
-            <Column id="_IDGenColumn1" hAlign="Center" width="25%">
-                <Text id="_IDGenText30" text="Payout %" />
-                 <footer>
-            <Text id="_IDGenText66" text="Total sum Payout" class="sapMTextBold" />
-        </footer>
-            </Column>
-            <Column id="_IDGenColumn2" hAlign="End" width="25%">
-                <Text id="_IDGenText31" text="Total Payout" />
-          <footer>
-            <ObjectNumber
-                id="grandTotalText"
-                number="0.00"
-                emphasized="false"
-                state="Success" />
-        </footer>
-            </Column>
-        </columns>
-       <items>
-    <!-- Row 1: Company Ebit -->
-    <ColumnListItem id="_IDGenColumnListItem1">
-        <cells>
-            <Input id="_IDGenInput" placeholder="Company Ebit (Enter %)" liveChange=".onAchievementChange">
-                <customData>
-                    <core:CustomData key="amountField" value="companyEbitAmount" />
-                </customData>
-            </Input>
-            <Text id="_IDGenText32" />
-            <Text id="_IDGenText33" />
-        </cells>
-    </ColumnListItem>
+    <HBox id="overallSummaryBox"
+      visible="{simModel>/showOverallSummary}"
+      justifyContent="End"
+      class="sapUiMediumMarginTop sapUiSmallMarginEnd">
+    <Text id="_IDGenText39" text="Final Total Payout :"
+          class="sapMTextBold sapUiTinyMarginEnd" />
+    <ObjectNumber id="grandTotalText12"
+                  number="{simModel>/overallTotalPayout}"
+                  unit="INR"
+                  emphasized="false"
+                  state="Success" />
+</HBox>
 
-    <!-- Row 2: NPS -->
-    <ColumnListItem id="_IDGenColumnListItem2">
-        <cells>
-            <Input id="_IDGenInput1" placeholder="NPS (Enter %)" liveChange=".onAchievementChange">
-                <customData>
-                    <core:CustomData key="amountField" value="npsAmount" />
-                </customData>
-            </Input>
-            <Text id="_IDGenText34" />
-            <Text id="_IDGenText47" />
-        </cells>
-    </ColumnListItem>
-
-    <!-- Row 3: Invoiced Revenue -->
-    <ColumnListItem id="_IDGenColumnListItem3">
-        <cells>
-            <Input id="_IDGenInput2" placeholder="Invoiced Revenue (H Only) (Enter %)" liveChange=".onAchievementChange">
-                <customData>
-                    <core:CustomData key="amountField" value="invoicedRevenueAmount" />
-                </customData>
-            </Input>
-            <Text id="_IDGenText48" />
-            <Text id="_IDGenText49" />
-        </cells>
-    </ColumnListItem>
-
-    <!-- Row 4: Coverage -->
-    <ColumnListItem id="_IDGenColumnListItem4">
-        <cells>
-            <Input id="_IDGenInput3" placeholder="Coverage (Enter %)" liveChange=".onAchievementChange">
-                <customData>
-                    <core:CustomData key="amountField" value="coverageAmount" />
-                </customData>
-            </Input>
-            <Text id="_IDGenText50" />
-            <Text id="_IDGenText51" />
-        </cells>
-    </ColumnListItem>
-
-    <!-- Row 5: Contribution Margin -->
-    <ColumnListItem id="_IDGenColumnListItem5">
-        <cells>
-            <Input id="_IDGenInput4" placeholder="Contribution Margin - H only (Enter %)" liveChange=".onAchievementChange">
-                <customData>
-                    <core:CustomData key="amountField" value="contributionMarginAmount" />
-                </customData>
-            </Input>
-            <Text id="_IDGenText52" />
-            <Text id="_IDGenText53" />
-        </cells>
-    </ColumnListItem>
-
-    <!-- Row 6: Build Technology Quotient -->
-    <ColumnListItem id="_IDGenColumnListItem6">
-        <cells>
-            <Input id="_IDGenInput5" placeholder="Build Technology Quotient (Enter %)" liveChange=".onAchievementChange">
-                <customData>
-                    <core:CustomData key="amountField" value="buildTechQuotientAmount" />
-                </customData>
-            </Input>
-            <Text id="_IDGenText54" />
-            <Text id="_IDGenText55" />
-        </cells>
-    </ColumnListItem>
-
-    <!-- Row 7: Employee Engagement Index -->
-    <ColumnListItem id="_IDGenColumnListItem7">
-        <cells>
-            <Input id="_IDGenInput6" placeholder="Employee Engagement Index (Enter %)" liveChange=".onAchievementChange">
-                <customData>
-                    <core:CustomData key="amountField" value="employeeEngagementAmount" />
-                </customData>
-            </Input>
-            <Text id="_IDGenText56" />
-            <Text id="_IDGenText57" />
-        </cells>
-    </ColumnListItem>
-
-    <!-- Row 8: WIP -->
-    <ColumnListItem id="_IDGenColumnListItem8">
-        <cells>
-            <Input id="_IDGenInput7" placeholder="WIP (Enter %)" liveChange=".onAchievementChange">
-                <customData>
-                    <core:CustomData key="amountField" value="wipAmount" />
-                </customData>
-            </Input>
-            <Text id="_IDGenText58" />
-            <Text id="_IDGenText59" />
-        </cells>
-    </ColumnListItem>
-
-    <!-- Row 9: Voluntary Attrition -->
-    <ColumnListItem id="_IDGenColumnListItem9">
-        <cells>
-            <Input id="_IDGenInput8" placeholder="Voluntary Attrition (Enter %)" liveChange=".onAchievementChange">
-                <customData>
-                    <core:CustomData key="amountField" value="voluntaryAttritionAmount" />
-                </customData>
-            </Input>
-            <Text id="_IDGenText60" />
-            <Text id="_IDGenText61" />
-        </cells>
-    </ColumnListItem>
-
-    <!-- Row 10: Offshore Invoiced Revenue -->
-    <ColumnListItem id="_IDGenColumnListItem10">
-        <cells>
-            <Input id="_IDGenInput9" placeholder="Offshore Invoiced Revenue (Enter %)" liveChange=".onAchievementChange">
-                <customData>
-                    <core:CustomData key="amountField" value="offshoreInvoicedRevenueAmount" />
-                </customData>
-            </Input>
-            <Text id="_IDGenText62" />
-            <Text id="_IDGenText63" />
-        </cells>
-    </ColumnListItem>
-
-    <!-- Row 11: C-SAT -->
-    <ColumnListItem id="_IDGenColumnListItem11">
-        <cells>
-            <Input id="_IDGenInput10" placeholder="C-SAT (Enter %)" liveChange=".onAchievementChange">
-                <customData>
-                    <core:CustomData key="amountField" value="cSatAmount" />
-                </customData>
-            </Input>
-            <Text id="_IDGenText64" />
-            <Text id="_IDGenText65" />
-        </cells>
-    </ColumnListItem>
-</items>
-    </Table>
-</IconTabFilter>
-    </items>
-</IconTabBar>
-                    </content>
-                </Panel>
-            </VBox>
-        </VBox>
-    </Page>
+            </Panel>
+		</VBox>
+	</Page>
 </mvc:View>
